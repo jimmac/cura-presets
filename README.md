@@ -87,4 +87,5 @@ described above, which the `Creality K1` machine overrides.
 | `tools/k1san.py in.gcode out.gcode` | strip mid-print `M104` commands, verify no sub-170 °C extrusion before `END_PRINT` |
 | `tools/k1send.py HOST list` | list the printer's gcode files over the websocket |
 | `tools/k1send.py HOST print NAME [secs]` | start a print by file name and watch status |
+| `tools/k1watch.py HOST [secs]` | passive watcher: log status changes until the print completes, errors, or stalls |
 | `tools/k1upload.sh HOST FILE` | upload a gcode to the printer over HTTP |
