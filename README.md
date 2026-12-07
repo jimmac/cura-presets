@@ -52,3 +52,28 @@ Notes:
 - Validated operational facts: slice through the Cura GUI (the CLI `-s` channel scales
   all extrusion to 37.5 % on any override); the K1 aborts (key:2111) on any mid-print
   `M104` setpoint below 170 °C, evaluated at parse time.
+
+## Thumbnails (solved 2026-12-07)
+
+The K1 LCD/UI shows an embedded thumbnail only with Creality's own convention:
+
+```
+; png begin 96*96 <byte-length>
+; <base64, 78 chars per line>
+; png end
+```
+
+The firmware extracts it on upload into `/downloads/humbnail/<name>.png`; without
+such a block it serves a built-in placeholder. Cura-style (`; thumbnail begin`) and
+Marlin-style (`; thumbnail_begin`) blocks are ignored by the printer.
+`tools/k1thumb.py` renders a 96×96 toolpath preview and embeds it;
+`tools/k1upload.sh` runs that automatically before uploading.
+
+## High-speed preset bumped to demo class (2026-12-07)
+
+`K1 Hyper PLA High Speed` now uses 0.25 mm layers (0.2 mm first layer) and
+20000 mm/s² acceleration, matching the factory demo benchy on the printer's
+storage (192 layers @ 0.25, extrusion median 150 mm/s, ~10 min actual vs
+Creality's own 16.7 min estimate). Reminder: Cura's time estimates for this
+machine are pessimistic (the validated 47-min slice was estimated at 88 min) —
+judge speed by the printer-side clock, not Cura's.
