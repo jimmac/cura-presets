@@ -11,6 +11,9 @@ Verified on 2026-12-07: files uploaded with such a block get a real PNG at
 /downloads/humbnail/<name>.png (shown on the LCD); files without it get the
 built-in placeholder. Cura/Marlin thumbnail conventions are ignored.
 
+A second `; png begin 300*300` block does not populate the LCD's large preview
+screen (still the generic `defData/file_preview.png`), so this tool stays at 96.
+
 usage: k1thumb.py IN.gcode [OUT.gcode]   (default OUT = IN, in place)
 """
 import base64, re, sys

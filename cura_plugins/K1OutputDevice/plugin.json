@@ -1,0 +1,8 @@
+{
+    "name": "Creality K1 Output",
+    "author": "cura-presets",
+    "description": "Upload sliced G-code to a Creality K1 over its local HTTP API, optionally starting the print over the CrealityOS websocket.",
+    "version": "1.0.0",
+    "api": 8,
+    "i18n-catalog": "cura"
+}
