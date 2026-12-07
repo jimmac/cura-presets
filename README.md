@@ -34,3 +34,21 @@ with the Hyper PLA material and the "K1 Hyper PLA 0.2" quality preselected.
   the single source of truth for slicing parameters.
 - The K1 firmware's `START_PRINT` / `END_PRINT` macros come from the K1 Max
   definition's start/end gcode and work on the base K1.
+
+## Presets (2026-12-07)
+
+| Quality change | Source | Use |
+|---|---|---|
+| `K1 PLA Standard` (+ extruder variant) | validated slice `~/CK1_3DBenchy.gcode` ( Cura GUI, standard quality, 20 % infill) | slow-but-clean reference recipe; printed a flawless 47 min benchy |
+| `K1 Hyper PLA High Speed` | settings stolen from Creality Print's `Hyper PLA @Creality K1 0.4 nozzle` filament + `0.20mm Standard @Creality K1 0.4 nozzle` process profiles | high-speed Hyper PLA: walls 300 / outer 200 / infill 270 / top 200 / travel 500, accel 10000, max flow 23, retraction 0.8 @ 40, fan 100 % from layer 1 |
+
+Notes:
+
+- Creality's Hyper PLA profile also carries `filament_flow_ratio = 0.95`; Cura has no
+  global flow-ratio key and the validated print ran at Cura's default 100 % flow with
+  good quality, so the 0.95 was not ported. Revisit if surface quality regresses.
+- The old `k1_hyper_pla_0.2` profile (first-speed port, 250 mm/s walls) is superseded by
+  `K1 Hyper PLA High Speed` but kept for history.
+- Validated operational facts: slice through the Cura GUI (the CLI `-s` channel scales
+  all extrusion to 37.5 % on any override); the K1 aborts (key:2111) on any mid-print
+  `M104` setpoint below 170 °C, evaluated at parse time.
